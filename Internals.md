@@ -17,3 +17,14 @@ In overview these components are:
 - Initializes the candidate data from the configuration.
 - Starts the `Scorekeeper`.
 - Starts the server.
+
+## Scorekeeper
+
+The scorekeeper is the main process which is responsible for beginning and ending rounds.
+Inside of the scorekeeper there is an addition 3 crons that routinely run to make checks for various
+actions.
+
+- `validityCron` - the validity cron runs every 7 minutes and checks whether the validator candidate is currently valid or not. It caches these values (which will be served via the server endpoints).
+- `executionCron` - the execution cron will run every 15 minutes and checks whether there is a delayed transaction that is ready
+to be executed. If the transaction can be executed, it will execute it.
+- `mainCron` - the main cron will run every 10 minutes and it end and begin new rounds. It checks whether the next era should have new nominations, and if it does it initiates the nomination transactions.
